@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bajol Digital - Konter Pulsa & PPOB Online</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              600: '#3730a3',
+              700: '#312e81',
+              800: '#1e1b4b',
+              900: '#0f172a',
+            },
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #f1f5f9; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[90] flex items-center justify-center">
+    <div class="bg-white rounded-2xl p-6 shadow-2xl flex flex-col items-center gap-3">
+      <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+      <p class="text-sm font-semibold text-slate-700">Menghubungkan ke Bajol Digital...</p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: STOREFRONT (HALAMAN PEMBELI)                      -->
+  <!-- ========================================================= -->
+  <div id="view-storefront" class="flex-1 flex flex-col">
+    <!-- Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+        <button onclick="navigateStoreHome()" class="flex items-center gap-2.5 text-left group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-900/40">
+            <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <h1 id="header-store-name" class="font-bold text-lg leading-tight tracking-tight">Bajol Digital</h1>
+            <p class="text-[11px] text-slate-300 leading-tight">Pulsa, Data, PLN & E-Wallet</p>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openCheckTransactionModal()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition border border-slate-700">
+            <i data-lucide="search" class="w-4 h-4 text-emerald-400"></i>
+            <span class="hidden sm:inline">Cek Transaksi</span>
+            <span class="sm:hidden">Cek</span>
+          </button>
+          <button onclick="goToAdminLogin()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition shadow-sm">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Login Admin</span>
+            <span class="sm:hidden">Admin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Store Content -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-5 space-y-5 flex-1">
+      <!-- Hero Banner -->
+      <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-7 shadow-lg">
+        <div class="relative z-10 max-w-xl">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-medium mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Online 24 Jam &bull; Proses Cepat
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            Isi Pulsa & Bayar Tagihan Lebih <span class="text-emerald-400">Cepat & Hemat</span>
+          </h2>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Layanan produk digital lengkap mulai dari pulsa semua operator, paket data, token listrik PLN, hingga top up e-wallet favorit Anda.
+          </p>
+        </div>
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-emerald-500/10 blur-2xl"></div>
+        <div class="absolute right-12 top-6 w-32 h-32 rounded-full bg-indigo-500/20 blur-2xl"></div>
+      </section>
+
+      <!-- Category Navigation -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="category-tabs">
+        <!-- Rendered by JS -->
+      </section>
+
+      <!-- Order Form Card -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 sm:p-6 space-y-6">
+
+          <!-- Step 1: Nomor Tujuan -->
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base" id="step1-title">Masukkan Nomor HP Tujuan</h3>
+            </div>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                <i data-lucide="smartphone" class="w-5 h-5 text-slate-400" id="step1-icon"></i>
+              </div>
+              <input
+                type="text"
+                id="input-target"
+                inputmode="numeric"
+                placeholder="Contoh: 081234567890"
+                class="w-full pl-11 pr-28 py-3.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-base font-semibold tracking-wide transition"
+                oninput="handleTargetInput(this.value)"
+              />
+              <div id="detected-provider-badge" class="hidden absolute inset-y-0 right-2 flex items-center">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200"></span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-1.5" id="step1-hint">
+              Operator seluler akan terdeteksi otomatis saat Anda mengetik 4 digit awal nomor HP.
+            </p>
+          </div>
+
+          <!-- Step 2: Filter Provider (Manual) & Pilih Produk -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">2</span>
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Pilih Nominal / Produk</h3>
+              </div>
+              <div id="provider-filter-pills" class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Step 3: Metode Pembayaran -->
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">3</span>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Pilih Metode Pembayaran</h3>
+            </div>
+            <div id="payment-methods-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Step 4: Nama Pembeli & Submit -->
+          <div class="pt-2 border-t border-slate-100">
+            <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-end">
+              <div class="flex-1">
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Nama Pembeli (Opsional)</label>
+                <input
+                  type="text"
+                  id="input-buyer-name"
+                  placeholder="Contoh: Budi Santoso"
+                  class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm transition"
+                />
+              </div>
+              <div class="sm:w-72">
+                <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+                  <span>Total Bayar</span>
+                  <span id="summary-product-name" class="font-medium text-slate-700 truncate max-w-[160px]">Belum memilih</span>
+                </div>
+                <button
+                  onclick="submitOrder()"
+                  id="btn-submit-order"
+                  class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition"
+                >
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                  <span>Pesan Sekarang</span>
+                  <span id="summary-price" class="ml-1 bg-emerald-700/60 px-2 py-0.5 rounded-lg text-xs">Rp0</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Info Keunggulan -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-4">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-start gap-3">
+          <div class="p-2 rounded-lg bg-emerald-50 text-emerald-600">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Proses Otomatis & Cepat</h4>
+            <p class="text-xs text-slate-500 mt-0.5">Pesanan langsung masuk ke sistem admin secara real-time.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-start gap-3">
+          <div class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+            <i data-lucide="shield" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Transaksi Aman & Transparan</h4>
+            <p class="text-xs text-slate-500 mt-0.5">Pantau status pesanan & kode SN / Token PLN kapan saja.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 flex items-start gap-3">
+          <div class="p-2 rounded-lg bg-amber-50 text-amber-600">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-slate-900">Bantuan Via WhatsApp</h4>
+            <p class="text-xs text-slate-500 mt-0.5">Konfirmasi pembayaran lebih mudah langsung ke WA admin.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+      <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>&copy; 2026 <span id="footer-store-name" class="font-semibold text-slate-700">Bajol Digital</span>. Hak cipta dilindungi.</p>
+        <p>Konter Pulsa, Paket Data, Token PLN & Top Up E-Wallet</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: LOGIN ADMIN                                       -->
+  <!-- ========================================================= -->
+  <div id="view-admin-login" class="hidden flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 min-h-screen">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden animate-fade">
+      <div class="bg-slate-900 p-6 text-center text-white">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center mx-auto mb-3 shadow-lg">
+          <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+        </div>
+        <h2 class="text-xl font-bold tracking-tight">Panel Admin Bajol Digital</h2>
+        <p class="text-xs text-slate-300 mt-1">Masuk untuk mengelola transaksi, produk, dan pengaturan toko</p>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Username</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="login-username"
+              required
+              placeholder="Masukkan username"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="password"
+              id="login-password"
+              required
+              placeholder="Masukkan password"
+              class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"
+            />
+            <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/20 transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          Masuk ke Dashboard
+        </button>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 space-y-1">
+          <p class="font-semibold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-indigo-600"></i>
+            Kredensial Default (Pengujian Awal):
+          </p>
+          <p>Username: <code class="bg-slate-200 px-1.5 py-0.5 rounded font-bold text-slate-800">admin</code></p>
+          <p>Password: <code class="bg-slate-200 px-1.5 py-0.5 rounded font-bold text-slate-800">bajoldigital123</code></p>
+        </div>
+
+        <button type="button" onclick="switchView('storefront')" class="w-full py-2.5 text-xs font-semibold text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          Kembali ke Halaman Toko
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: ADMIN DASHBOARD                                   -->
+  <!-- ========================================================= -->
+  <div id="view-admin-dashboard" class="hidden min-h-screen flex flex-col lg:flex-row bg-slate-100">
+    <!-- Sidebar (Desktop) -->
+    <aside class="hidden lg:flex flex-col w-64 bg-slate-900 text-white shrink-0 sticky top-0 h-screen">
+      <div class="p-5 border-b border-slate-800 flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+          <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h2 class="font-bold text-sm leading-tight" id="admin-sidebar-store-name">Bajol Digital</h2>
+          <p class="text-[11px] text-emerald-400">Admin Panel</p>
+        </div>
+      </div>
+
+      <nav class="p-3 space-y-1 flex-1">
+        <button onclick="switchAdminTab('dashboard')" data-admin-tab="dashboard" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Ringkasan
+        </button>
+        <button onclick="switchAdminTab('transactions')" data-admin-tab="transactions" class="admin-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <span class="flex items-center gap-3"><i data-lucide="receipt" class="w-4 h-4"></i> Transaksi</span>
+          <span id="sidebar-pending-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-slate-900 text-[10px] font-bold">0</span>
+        </button>
+        <button onclick="switchAdminTab('products')" data-admin-tab="products" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="package" class="w-4 h-4"></i> Produk & Harga
+        </button>
+        <button onclick="switchAdminTab('settings')" data-admin-tab="settings" class="admin-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="settings" class="w-4 h-4"></i> Pengaturan
+        </button>
+      </nav>
+
+      <div class="p-3 border-t border-slate-800 space-y-2">
+        <button onclick="switchView('storefront')" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium transition">
+          <i data-lucide="store" class="w-4 h-4 text-emerald-400"></i> Lihat Toko
+        </button>
+        <button onclick="handleAdminLogout()" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-rose-300 hover:bg-rose-500/10 text-sm font-medium transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Area -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-6">
+      <!-- Top Bar (Mobile & Desktop) -->
+      <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-30">
+        <div>
+          <h1 id="admin-page-title" class="text-lg font-bold text-slate-900">Ringkasan Dashboard</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Data transaksi, produk, dan pengaturan tersinkronisasi secara real-time.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="switchView('storefront')" class="lg:hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="store" class="w-3.5 h-3.5 text-emerald-600"></i> Toko
+          </button>
+          <button onclick="handleAdminLogout()" class="lg:hidden px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar
+          </button>
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-semibold">
+            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+            <span id="admin-logged-user">admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Admin Content Tabs -->
+      <main class="p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
+
+        <!-- TAB: RINGKASAN -->
+        <section id="admin-tab-dashboard" class="space-y-6 animate-fade">
+          <!-- Tautan Portal (Bagikan Link) -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
+                <i data-lucide="link-2" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm">Tautan Portal (Bagikan Link)</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="min-w-0">
+                  <p class="text-[11px] font-semibold text-slate-500">Halaman Pembeli (#toko)</p>
+                  <p id="portal-link-toko" class="text-xs font-mono font-bold text-slate-800 truncate"></p>
+                </div>
+                <button type="button" onclick="copyPortalLink('toko')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1 shrink-0 transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="min-w-0">
+                  <p class="text-[11px] font-semibold text-slate-500">Panel Admin (#admin)</p>
+                  <p id="portal-link-admin" class="text-xs font-mono font-bold text-slate-800 truncate"></p>
+                </div>
+                <button type="button" onclick="copyPortalLink('admin')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1 shrink-0 transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-500">Total Transaksi</span>
+                <div class="p-2 rounded-lg bg-indigo-50 text-indigo-600"><i data-lucide="receipt" class="w-4 h-4"></i></div>
+              </div>
+              <p id="stat-total-trx" class="text-2xl font-extrabold text-slate-900">0</p>
+              <p class="text-[11px] text-slate-400 mt-1">Semua status</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-500">Transaksi Pending</span>
+                <div class="p-2 rounded-lg bg-amber-50 text-amber-600"><i data-lucide="clock" class="w-4 h-4"></i></div>
+              </div>
+              <p id="stat-pending-trx" class="text-2xl font-extrabold text-amber-600">0</p>
+              <p class="text-[11px] text-slate-400 mt-1">Perlu diproses segera</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-500">Total Omzet</span>
+                <div class="p-2 rounded-lg bg-emerald-50 text-emerald-600"><i data-lucide="wallet" class="w-4 h-4"></i></div>
+              </div>
+              <p id="stat-total-omzet" class="text-xl sm:text-2xl font-extrabold text-slate-900">Rp0</p>
+              <p class="text-[11px] text-slate-400 mt-1">Dari transaksi Sukses</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-500">Estimasi Laba</span>
+                <div class="p-2 rounded-lg bg-emerald-50 text-emerald-600"><i data-lucide="trending-up" class="w-4 h-4"></i></div>
+              </div>
+              <p id="stat-total-profit" class="text-xl sm:text-2xl font-extrabold text-emerald-600">Rp0</p>
+              <p class="text-[11px] text-slate-400 mt-1">Harga jual - modal</p>
+            </div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Transaksi Terbaru</h3>
+              <button onclick="switchAdminTab('transactions')" class="text-xs font-semibold text-indigo-600 hover:underline">Lihat Semua &rarr;</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-500 font-semibold border-b border-slate-100">
+                  <tr>
+                    <th class="px-4 py-3">Kode</th>
+                    <th class="px-4 py-3">Produk</th>
+                    <th class="px-4 py-3">Tujuan</th>
+                    <th class="px-4 py-3">Total</th>
+                    <th class="px-4 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-recent-trx-body" class="divide-y divide-slate-100">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: MANAJEMEN TRANSAKSI -->
+        <section id="admin-tab-transactions" class="hidden space-y-4 animate-fade">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row gap-3 justify-between">
+            <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar" id="trx-status-filters">
+              <!-- Rendered by JS -->
+            </div>
+            <div class="relative sm:w-64">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input
+                type="text"
+                id="admin-trx-search"
+                oninput="renderAdminTransactions()"
+                placeholder="Cari kode / nomor..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-indigo-600"
+              />
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-500 font-semibold border-b border-slate-100">
+                  <tr>
+                    <th class="px-4 py-3">Kode & Waktu</th>
+                    <th class="px-4 py-3">Produk & Pembeli</th>
+                    <th class="px-4 py-3">Nomor Tujuan</th>
+                    <th class="px-4 py-3">Bayar & Laba</th>
+                    <th class="px-4 py-3">Status & SN</th>
+                    <th class="px-4 py-3 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-trx-body" class="divide-y divide-slate-100">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: MANAJEMEN PRODUK -->
+        <section id="admin-tab-products" class="hidden space-y-4 animate-fade">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="admin-prod-cat-filter" onchange="renderAdminProducts()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-indigo-600 bg-white">
+                <option value="Semua">Semua Kategori</option>
+                <option value="Pulsa">Pulsa</option>
+                <option value="Paket Data">Paket Data</option>
+                <option value="Token PLN">Token PLN</option>
+                <option value="E-Wallet">E-Wallet</option>
+              </select>
+              <input
+                type="text"
+                id="admin-prod-search"
+                oninput="renderAdminProducts()"
+                placeholder="Cari produk/provider..."
+                class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-indigo-600"
+              />
+            </div>
+            <button onclick="openProductModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Tambah Produk
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-500 font-semibold border-b border-slate-100">
+                  <tr>
+                    <th class="px-4 py-3">Kategori / Provider</th>
+                    <th class="px-4 py-3">Nama Produk</th>
+                    <th class="px-4 py-3">Harga Modal</th>
+                    <th class="px-4 py-3">Harga Jual</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-products-body" class="divide-y divide-slate-100">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PENGATURAN -->
+        <section id="admin-tab-settings" class="hidden space-y-6 animate-fade">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Info Toko & Pembayaran -->
+            <form onsubmit="saveStoreSettings(event)" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+              <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+                <i data-lucide="store" class="w-5 h-5 text-indigo-600"></i>
+                <h3 class="font-bold text-slate-900">Informasi Toko & Pembayaran</h3>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Toko</label>
+                <input type="text" id="set-store-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor WhatsApp Admin (Format: 628xxx)</label>
+                <input type="text" id="set-wa-number" required placeholder="6281234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600" />
+              </div>
+
+              <div class="pt-2">
+                <label class="block text-xs font-semibold text-slate-600 mb-2">Daftar Rekening & E-Wallet Pembayaran</label>
+                <div id="settings-payments-list" class="space-y-2.5">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i> Simpan Pengaturan Toko
+              </button>
+            </form>
+
+            <!-- Ganti Akun Admin -->
+            <form onsubmit="saveAdminCredentials(event)" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4 h-fit">
+              <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+                <i data-lucide="key-round" class="w-5 h-5 text-indigo-600"></i>
+                <h3 class="font-bold text-slate-900">Keamanan Login Admin</h3>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Username Admin Baru</label>
+                <input type="text" id="set-admin-user" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Password Admin Baru</label>
+                <div class="relative">
+                  <input type="password" id="set-admin-pass" required class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600" />
+                  <button type="button" onclick="togglePasswordVisibility('set-admin-pass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> Perbarui Username & Password
+              </button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Bottom Navigation (Mobile Admin) -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 grid grid-cols-4 py-1.5 px-2">
+      <button onclick="switchAdminTab('dashboard')" data-admin-tab="dashboard" class="admin-mobile-btn flex flex-col items-center py-1 text-[10px] font-semibold">
+        <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i> Ringkasan
+      </button>
+      <button onclick="switchAdminTab('transactions')" data-admin-tab="transactions" class="admin-mobile-btn flex flex-col items-center py-1 text-[10px] font-semibold relative">
+        <i data-lucide="receipt" class="w-5 h-5 mb-0.5"></i> Transaksi
+        <span id="mobile-pending-badge" class="hidden absolute top-0.5 right-4 w-4 h-4 rounded-full bg-amber-500 text-slate-900 text-[9px] font-bold flex items-center justify-center">0</span>
+      </button>
+      <button onclick="switchAdminTab('products')" data-admin-tab="products" class="admin-mobile-btn flex flex-col items-center py-1 text-[10px] font-semibold">
+        <i data-lucide="package" class="w-5 h-5 mb-0.5"></i> Produk
+      </button>
+      <button onclick="switchAdminTab('settings')" data-admin-tab="settings" class="admin-mobile-btn flex flex-col items-center py-1 text-[10px] font-semibold">
+        <i data-lucide="settings" class="w-5 h-5 mb-0.5"></i> Setelan
+      </button>
+    </nav>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALS                                                    -->
+  <!-- ========================================================= -->
+
+  <!-- Modal: Konfirmasi Pesanan (Setelah Checkout) -->
+  <div id="modal-order-success" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden animate-fade max-h-[90vh] overflow-y-auto">
+      <div class="bg-emerald-600 p-5 text-white text-center">
+        <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-2">
+          <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+        </div>
+        <h3 class="font-bold text-lg">Pesanan Berhasil Dibuat!</h3>
+        <p class="text-xs text-emerald-100 mt-0.5">Silakan lakukan pembayaran agar pesanan segera diproses</p>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] text-slate-500">Kode Transaksi</p>
+            <p id="modal-trx-code" class="font-extrabold text-lg text-slate-900 tracking-wide">BJL-0000</p>
+          </div>
+          <button onclick="copyText(document.getElementById('modal-trx-code').innerText, 'Kode transaksi disalin!')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:bg-slate-100 flex items-center gap-1">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+          </button>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-slate-500">Produk</span><span id="modal-trx-product" class="font-semibold text-slate-800 text-right"></span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Nomor Tujuan</span><span id="modal-trx-target" class="font-semibold text-slate-800"></span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Total Bayar</span><span id="modal-trx-price" class="font-extrabold text-emerald-600 text-base"></span></div>
+        </div>
+
+        <div class="bg-indigo-50 rounded-xl p-3.5 border border-indigo-100">
+          <p class="text-xs text-indigo-700 font-semibold mb-1">Transfer ke <span id="modal-pay-name"></span>:</p>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p id="modal-pay-number" class="font-extrabold text-indigo-950 text-base tracking-wide"></p>
+              <p id="modal-pay-holder" class="text-[11px] text-indigo-700"></p>
+            </div>
+            <button onclick="copyText(document.getElementById('modal-pay-number').innerText, 'Nomor rekening disalin!')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 flex items-center gap-1 shrink-0">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <a id="modal-wa-link" href="#" target="_blank" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Konfirmasi via WhatsApp
+          </a>
+          <button onclick="closeModal('modal-order-success')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+            Tutup & Kembali ke Toko
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Cek Transaksi Pembeli -->
+  <div id="modal-check-trx" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden animate-fade max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="search" class="w-4 h-4 text-emerald-600"></i> Cek Status Transaksi
+        </h3>
+        <button onclick="closeModal('modal-check-trx')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="check-trx-input"
+            placeholder="Masukkan Kode (BJL-XXXX) atau Nomor Tujuan"
+            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600"
+            onkeydown="if(event.key==='Enter') searchBuyerTransaction()"
+          />
+          <button onclick="searchBuyerTransaction()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+            Cari
+          </button>
+        </div>
+        <div id="check-trx-results" class="space-y-3">
+          <p class="text-xs text-center text-slate-400 py-4">Masukkan kode transaksi atau nomor HP/ID pelanggan untuk melihat status pesanan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Update Transaksi -->
+  <div id="modal-admin-trx" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden animate-fade">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900">Proses Transaksi</h3>
+        <button onclick="closeModal('modal-admin-trx')" class="p-1 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveAdminTrxUpdate(event)" class="p-5 space-y-4">
+        <input type="hidden" id="edit-trx-id" />
+        <div class="bg-slate-50 rounded-xl p-3 text-xs space-y-1">
+          <p class="font-bold text-slate-800" id="edit-trx-info-code"></p>
+          <p class="text-slate-600" id="edit-trx-info-detail"></p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Status Transaksi</label>
+          <select id="edit-trx-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600 bg-white">
+            <option value="Pending">Pending</option>
+            <option value="Diproses">Diproses</option>
+            <option value="Sukses">Sukses</option>
+            <option value="Gagal">Gagal</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Catatan / Nomor SN / Token Listrik PLN</label>
+          <textarea id="edit-trx-sn" rows="3" placeholder="Masukkan SN / Kode Token PLN di sini..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+          Simpan Perubahan Status
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Tambah/Edit Produk -->
+  <div id="modal-admin-product" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden animate-fade">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modal-prod-title" class="font-bold text-slate-900">Tambah Produk Baru</h3>
+        <button onclick="closeModal('modal-admin-product')" class="p-1 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveAdminProduct(event)" class="p-5 space-y-3.5">
+        <input type="hidden" id="edit-prod-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
+            <select id="edit-prod-category" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-indigo-600">
+              <option value="Pulsa">Pulsa</option>
+              <option value="Paket Data">Paket Data</option>
+              <option value="Token PLN">Token PLN</option>
+              <option value="E-Wallet">E-Wallet</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Provider</label>
+            <input type="text" id="edit-prod-provider" required placeholder="Misal: Telkomsel" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Produk</label>
+          <input type="text" id="edit-prod-name" required placeholder="Misal: Telkomsel 10.000" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Modal (Rp)</label>
+            <input type="number" id="edit-prod-cost" required min="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Jual (Rp)</label>
+            <input type="number" id="edit-prod-price" required min="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-indigo-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Status Produk</label>
+          <select id="edit-prod-status" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-indigo-600">
+            <option value="tersedia">Tersedia</option>
+            <option value="gangguan">Gangguan</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+          Simpan Produk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
+      onSnapshot, getDocs, getDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. GLOBAL STATE & FIREBASE VARIABLES
+    // =========================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bajol-digital-default';
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let isFirebaseReady = false;
+
+    const state = {
+      selectedCategory: 'Pulsa',
+      selectedProviderFilter: 'Semua',
+      detectedProvider: null,
+      selectedProduct: null,
+      selectedPaymentId: 'dana',
+      adminActiveTab: 'dashboard',
+      adminTrxStatusFilter: 'Semua',
+      products: [],
+      transactions: [],
+      settings: {
+        storeName: 'Bajol Digital',
+        waNumber: '6281234567890',
+        adminUsername: 'admin',
+        adminPassword: 'bajoldigital123',
+        paymentMethods: [
+          { id: 'dana', name: 'DANA', number: '081234567890', holder: 'a.n. Bajol Digital' },
+          { id: 'gopay', name: 'GoPay', number: '081234567890', holder: 'a.n. Bajol Digital' },
+          { id: 'shopeepay', name: 'ShopeePay', number: '081234567890', holder: 'a.n. Bajol Digital' },
+          { id: 'bca', name: 'Bank BCA', number: '1234567890', holder: 'a.n. Bajol Digital' },
+          { id: 'bri', name: 'Bank BRI', number: '098765432109876', holder: 'a.n. Bajol Digital' },
+          { id: 'qris', name: 'QRIS / Tunai', number: 'Hubungi Admin WA', holder: 'Bajol Digital' },
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. NAVIGATION, HASH ROUTING & AUTH
+    // =========================================================================
+    function updatePortalLinksDisplay() {
+      const baseUrl = window.location.href.split('#')[0];
+      const tokoEl = document.getElementById('portal-link-toko');
+      const adminEl = document.getElementById('portal-link-admin');
+      if (tokoEl) tokoEl.innerText = `${baseUrl}#toko`;
+      if (adminEl) adminEl.innerText = `${baseUrl}#admin`;
+    }
+
+    window.copyPortalLink = function(portal) {
+      const baseUrl = window.location.href.split('#')[0];
+      const targetUrl = `${baseUrl}#${portal}`;
+      const label = portal === 'admin' ? 'Tautan Panel Admin' : 'Tautan Halaman Pembeli';
+      copyText(targetUrl, `${label} disalin!`);
+    };
+
+    function applyHashRoute() {
+      const hash = (window.location.hash || '').toLowerCase();
+      if (hash === '#admin') {
+        const isLogged = sessionStorage.getItem('bajol_admin_logged') === 'true';
+        if (isLogged) {
+          document.getElementById('admin-logged-user').innerText = state.settings.adminUsername;
+          switchView('admin-dashboard', false);
+          switchAdminTab(state.adminActiveTab);
+          updatePortalLinksDisplay();
+        } else {
+          switchView('admin-login', false);
+        }
+      } else {
+        switchView('storefront', false);
+      }
+    }
+
+    window.switchView = function(view, updateHash = true) {
+      document.getElementById('view-storefront').classList.toggle('hidden', view !== 'storefront');
+      document.getElementById('view-admin-login').classList.toggle('hidden', view !== 'admin-login');
+      document.getElementById('view-admin-dashboard').classList.toggle('hidden', view !== 'admin-dashboard');
+
+      if (updateHash) {
+        const targetHash = view === 'storefront' ? '#toko' : '#admin';
+        if (window.location.hash !== targetHash) {
+          window.location.hash = targetHash;
+        }
+      }
+
+      if (view === 'admin-dashboard') {
+        updatePortalLinksDisplay();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    };
+
+    window.navigateStoreHome = function() {
+      switchView('storefront', true);
+    };
+
+    window.goToAdminLogin = function() {
+      if (window.location.hash !== '#admin') {
+        window.location.hash = '#admin';
+      } else {
+        applyHashRoute();
+      }
+    };
+
+    window.handleAdminLogin = function(e) {
+      e.preventDefault();
+      const user = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value;
+
+      if (user === state.settings.adminUsername && pass === state.settings.adminPassword) {
+        sessionStorage.setItem('bajol_admin_logged', 'true');
+        document.getElementById('admin-logged-user').innerText = user;
+        document.getElementById('login-password').value = '';
+        showToast('Login berhasil! Selamat datang Admin.', 'success');
+        switchView('admin-dashboard', true);
+        switchAdminTab('dashboard');
+      } else {
+        showToast('Username atau Password salah!', 'error');
+      }
+    };
+
+    window.handleAdminLogout = function() {
+      sessionStorage.removeItem('bajol_admin_logged');
+      showToast('Anda telah keluar dari Panel Admin.');
+      switchView('storefront', true);
+    };
+
+    const CATEGORIES = [
+      { id: 'Pulsa', label: 'Pulsa Reguler', icon: 'smartphone', color: 'from-blue-500 to-indigo-600' },
+      { id: 'Paket Data', label: 'Paket Data', icon: 'wifi', color: 'from-violet-500 to-purple-600' },
+      { id: 'Token PLN', label: 'Token PLN', icon: 'zap', color: 'from-amber-400 to-orange-500' },
+      { id: 'E-Wallet', label: 'Top Up E-Wallet', icon: 'wallet', color: 'from-emerald-500 to-teal-600' },
+    ];
+
+    const PREFIX_MAP = [
+      { provider: 'Telkomsel', prefixes: ['0811','0812','0813','0821','0822','0823','0851','0852','0853'] },
+      { provider: 'Indosat', prefixes: ['0814','0815','0816','0855','0856','0857','0858'] },
+      { provider: 'XL', prefixes: ['0817','0818','0819','0859','0877','0878'] },
+      { provider: 'Tri', prefixes: ['0895','0896','0897','0898','0899'] },
+      { provider: 'Smartfren', prefixes: ['0881','0882','0883','0884','0885','0886','0887','0888','0889'] },
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      // Pulsa Telkomsel
+      { category: 'Pulsa', provider: 'Telkomsel', name: 'Telkomsel 5.000', costPrice: 5200, sellPrice: 7000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Telkomsel', name: 'Telkomsel 10.000', costPrice: 10150, sellPrice: 12000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Telkomsel', name: 'Telkomsel 20.000', costPrice: 19900, sellPrice: 22000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Telkomsel', name: 'Telkomsel 25.000', costPrice: 24800, sellPrice: 27000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Telkomsel', name: 'Telkomsel 50.000', costPrice: 49300, sellPrice: 52000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Telkomsel', name: 'Telkomsel 100.000', costPrice: 97800, sellPrice: 101000, status: 'tersedia' },
+      // Pulsa Indosat
+      { category: 'Pulsa', provider: 'Indosat', name: 'Indosat 5.000', costPrice: 5600, sellPrice: 7000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Indosat', name: 'Indosat 10.000', costPrice: 10500, sellPrice: 12000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Indosat', name: 'Indosat 20.000', costPrice: 20100, sellPrice: 22000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Indosat', name: 'Indosat 25.000', costPrice: 24900, sellPrice: 27000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Indosat', name: 'Indosat 50.000', costPrice: 49400, sellPrice: 52000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Indosat', name: 'Indosat 100.000', costPrice: 97500, sellPrice: 101000, status: 'tersedia' },
+      // Pulsa XL
+      { category: 'Pulsa', provider: 'XL', name: 'XL 5.000', costPrice: 5400, sellPrice: 7000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'XL', name: 'XL 10.000', costPrice: 10300, sellPrice: 12000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'XL', name: 'XL 25.000', costPrice: 24800, sellPrice: 27000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'XL', name: 'XL 50.000', costPrice: 49500, sellPrice: 52000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'XL', name: 'XL 100.000', costPrice: 98000, sellPrice: 101000, status: 'tersedia' },
+      // Pulsa Tri
+      { category: 'Pulsa', provider: 'Tri', name: 'Tri 5.000', costPrice: 5200, sellPrice: 7000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Tri', name: 'Tri 10.000', costPrice: 10100, sellPrice: 12000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Tri', name: 'Tri 20.000', costPrice: 19800, sellPrice: 22000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Tri', name: 'Tri 50.000', costPrice: 49200, sellPrice: 52000, status: 'tersedia' },
+      // Pulsa Smartfren
+      { category: 'Pulsa', provider: 'Smartfren', name: 'Smartfren 5.000', costPrice: 5150, sellPrice: 7000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Smartfren', name: 'Smartfren 10.000', costPrice: 10100, sellPrice: 12000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Smartfren', name: 'Smartfren 25.000', costPrice: 24700, sellPrice: 27000, status: 'tersedia' },
+      { category: 'Pulsa', provider: 'Smartfren', name: 'Smartfren 50.000', costPrice: 49000, sellPrice: 52000, status: 'tersedia' },
+      // Paket Data
+      { category: 'Paket Data', provider: 'Telkomsel', name: 'TSEL Data 2.5GB 5 Hari', costPrice: 14500, sellPrice: 17000, status: 'tersedia' },
+      { category: 'Paket Data', provider: 'Telkomsel', name: 'TSEL Combo 11GB 30 Hari', costPrice: 48000, sellPrice: 53000, status: 'tersedia' },
+      { category: 'Paket Data', provider: 'Indosat', name: 'Freedom 3GB 30 Hari', costPrice: 16500, sellPrice: 19000, status: 'tersedia' },
+      { category: 'Paket Data', provider: 'Indosat', name: 'Freedom 10GB 30 Hari', costPrice: 36000, sellPrice: 40000, status: 'tersedia' },
+      { category: 'Paket Data', provider: 'XL', name: 'Xtra Combo Flex 5GB', costPrice: 23000, sellPrice: 26000, status: 'tersedia' },
+      { category: 'Paket Data', provider: 'XL', name: 'Xtra Combo Flex 15GB', costPrice: 45000, sellPrice: 49000, status: 'tersedia' },
+      // Token PLN
+      { category: 'Token PLN', provider: 'PLN', name: 'Token PLN 20.000', costPrice: 20100, sellPrice: 22500, status: 'tersedia' },
+      { category: 'Token PLN', provider: 'PLN', name: 'Token PLN 50.000', costPrice: 50100, sellPrice: 52500, status: 'tersedia' },
+      { category: 'Token PLN', provider: 'PLN', name: 'Token PLN 100.000', costPrice: 100100, sellPrice: 102500, status: 'tersedia' },
+      { category: 'Token PLN', provider: 'PLN', name: 'Token PLN 200.000', costPrice: 200100, sellPrice: 202500, status: 'tersedia' },
+      // E-Wallet
+      { category: 'E-Wallet', provider: 'DANA', name: 'DANA 10.000', costPrice: 10200, sellPrice: 12000, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'DANA', name: 'DANA 20.000', costPrice: 20200, sellPrice: 22000, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'DANA', name: 'DANA 50.000', costPrice: 50200, sellPrice: 52000, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'DANA', name: 'DANA 100.000', costPrice: 100200, sellPrice: 102000, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'GoPay', name: 'GoPay 10.000', costPrice: 10800, sellPrice: 12500, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'GoPay', name: 'GoPay 20.000', costPrice: 20800, sellPrice: 22500, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'GoPay', name: 'GoPay 50.000', costPrice: 50800, sellPrice: 52500, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'GoPay', name: 'GoPay 100.000', costPrice: 100800, sellPrice: 102500, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'ShopeePay', name: 'ShopeePay 10.000', costPrice: 10500, sellPrice: 12000, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'ShopeePay', name: 'ShopeePay 20.000', costPrice: 20500, sellPrice: 22000, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'ShopeePay', name: 'ShopeePay 50.000', costPrice: 50500, sellPrice: 52000, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'ShopeePay', name: 'ShopeePay 100.000', costPrice: 100500, sellPrice: 102000, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'OVO', name: 'OVO 10.000', costPrice: 11000, sellPrice: 12500, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'OVO', name: 'OVO 20.000', costPrice: 21000, sellPrice: 22500, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'OVO', name: 'OVO 50.000', costPrice: 51000, sellPrice: 52500, status: 'tersedia' },
+      { category: 'E-Wallet', provider: 'OVO', name: 'OVO 100.000', costPrice: 101000, sellPrice: 102500, status: 'tersedia' },
+    ];
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          throw new Error('Firebase config tidak ditemukan');
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        isFirebaseReady = true;
+
+        await seedInitialDataIfNeeded();
+        subscribeRealtimeData();
+      } catch (err) {
+        console.warn('Mode fallback aktif (in-memory):', err.message);
+        state.products = DEFAULT_PRODUCTS.map((p, i) => ({ id: 'local-' + i, ...p }));
+        hideLoading();
+        renderAll();
+      }
+    }
+
+    async function seedInitialDataIfNeeded() {
+      if (!currentUser) return;
+      try {
+        // Seed Settings
+        const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store_config');
+        const settingsSnap = await getDoc(settingsRef);
+        if (!settingsSnap.exists()) {
+          await setDoc(settingsRef, state.settings);
+        }
+
+        // Seed Products
+        const prodCol = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+        const prodSnap = await getDocs(prodCol);
+        if (prodSnap.empty) {
+          await Promise.all(DEFAULT_PRODUCTS.map((item) => addDoc(prodCol, item)));
+        }
+      } catch (e) {
+        console.error('Seed error:', e);
+      }
+    }
+
+    function subscribeRealtimeData() {
+      if (!currentUser) return;
+
+      // Listen Settings
+      const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store_config');
+      onSnapshot(settingsRef, (snap) => {
+        if (snap.exists()) {
+          state.settings = { ...state.settings, ...snap.data() };
+          applySettingsToUI();
+          renderPaymentMethods();
+        }
+      }, (err) => console.error('Settings snapshot error:', err));
+
+      // Listen Products
+      const prodCol = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+      onSnapshot(prodCol, (snap) => {
+        state.products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.products.sort((a, b) => a.sellPrice - b.sellPrice);
+        renderProviderFilters();
+        renderProductsGrid();
+        renderAdminProducts();
+        hideLoading();
+      }, (err) => {
+        console.error('Products snapshot error:', err);
+        hideLoading();
+      });
+
+      // Listen Transactions
+      const trxCol = collection(db, 'artifacts', appId, 'public', 'data', 'transactions');
+      onSnapshot(trxCol, (snap) => {
+        state.transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.transactions.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderAdminDashboard();
+        renderAdminTransactions();
+      }, (err) => console.error('Transactions snapshot error:', err));
+    }
+
+    function hideLoading() {
+      const el = document.getElementById('loading-overlay');
+      if (el) el.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 2. HELPERS (FORMAT, TOAST, COPY, MODALS)
+    // =========================================================================
+    function formatRupiah(num) {
+      return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function formatDate(ts) {
+      if (!ts) return '-';
+      const d = new Date(ts);
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' +
+             d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    window.showToast = function(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : type === 'warning'
+        ? 'bg-amber-500 text-slate-900'
+        : 'bg-slate-900 text-white';
+      const icon = type === 'error' ? 'alert-circle' : type === 'warning' ? 'alert-triangle' : 'check-circle-2';
+
+      const toast = document.createElement('div');
+      toast.className = `${colors} pointer-events-auto rounded-xl px-4 py-3 shadow-lg flex items-center gap-2.5 text-xs sm:text-sm font-medium animate-fade`;
+      toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s';
+        setTimeout(() => toast.remove(), 250);
+      }, 3000);
+    };
+
+    window.copyText = function(text, msg = 'Berhasil disalin!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(msg, 'success');
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    window.togglePasswordVisibility = function(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      btn.innerHTML = `<i data-lucide="${isPass ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+      lucide.createIcons();
+    };
+
+    function getStatusBadge(status) {
+      const map = {
+        'Pending': 'bg-amber-100 text-amber-800 border-amber-200',
+        'Diproses': 'bg-blue-100 text-blue-800 border-blue-200',
+        'Sukses': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        'Gagal': 'bg-rose-100 text-rose-800 border-rose-200',
+      };
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${map[status] || 'bg-slate-100 text-slate-700'}">${status}</span>`;
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & AUTH
+    // =========================================================================
+    window.switchView = function(view) {
+      document.getElementById('view-storefront').classList.toggle('hidden', view !== 'storefront');
+      document.getElementById('view-admin-login').classList.toggle('hidden', view !== 'admin-login');
+      document.getElementById('view-admin-dashboard').classList.toggle('hidden', view !== 'admin-dashboard');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    };
+
+    window.navigateStoreHome = function() {
+      switchView('storefront');
+    };
+
+    window.goToAdminLogin = function() {
+      const isLogged = sessionStorage.getItem('bajol_admin_logged') === 'true';
+      if (isLogged) {
+        document.getElementById('admin-logged-user').innerText = state.settings.adminUsername;
+        switchView('admin-dashboard');
+        switchAdminTab(state.adminActiveTab);
+      } else {
+        switchView('admin-login');
+      }
+    };
+
+    window.handleAdminLogin = function(e) {
+      e.preventDefault();
+      const user = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value;
+
+      if (user === state.settings.adminUsername && pass === state.settings.adminPassword) {
+        sessionStorage.setItem('bajol_admin_logged', 'true');
+        document.getElementById('admin-logged-user').innerText = user;
+        document.getElementById('login-password').value = '';
+        showToast('Login berhasil! Selamat datang Admin.', 'success');
+        switchView('admin-dashboard');
+        switchAdminTab('dashboard');
+      } else {
+        showToast('Username atau Password salah!', 'error');
+      }
+    };
+
+    window.handleAdminLogout = function() {
+      sessionStorage.removeItem('bajol_admin_logged');
+      showToast('Anda telah keluar dari Panel Admin.');
+      switchView('storefront');
+    };
+
+    window.switchAdminTab = function(tab) {
+      state.adminActiveTab = tab;
+      const titles = {
+        dashboard: 'Ringkasan Dashboard',
+        transactions: 'Manajemen Transaksi',
+        products: 'Manajemen Produk & Harga',
+        settings: 'Pengaturan Toko & Akun'
+      };
+      document.getElementById('admin-page-title').innerText = titles[tab] || 'Dashboard';
+
+      ['dashboard', 'transactions', 'products', 'settings'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+
+      // Desktop nav style
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        const active = btn.dataset.adminTab === tab;
+        btn.className = active
+          ? 'admin-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition'
+          : 'admin-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition';
+      });
+
+      // Mobile nav style
+      document.querySelectorAll('.admin-mobile-btn').forEach(btn => {
+        const active = btn.dataset.adminTab === tab;
+        btn.className = active
+          ? 'admin-mobile-btn flex flex-col items-center py-1 text-[10px] font-bold text-indigo-600 relative'
+          : 'admin-mobile-btn flex flex-col items-center py-1 text-[10px] font-semibold text-slate-500 relative';
+      });
+
+      if (tab === 'settings') populateSettingsForm();
+      lucide.createIcons();
+    };
+
+    // =========================================================================
+    // 4. STOREFRONT RENDERING & ORDER FLOW
+    // =========================================================================
+    function applySettingsToUI() {
+      document.getElementById('header-store-name').innerText = state.settings.storeName;
+      document.getElementById('footer-store-name').innerText = state.settings.storeName;
+      document.getElementById('admin-sidebar-store-name').innerText = state.settings.storeName;
+      document.title = `${state.settings.storeName} - Konter Pulsa & PPOB Online`;
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat.id;
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl border transition text-left ${
+            active
+              ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+              : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'
+          }">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center shrink-0 text-white shadow-sm">
+              <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-xs sm:text-sm truncate">${cat.label}</p>
+              <p class="text-[10px] ${active ? 'text-slate-300' : 'text-slate-400'}">Pilih layanan</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    window.selectCategory = function(catId) {
+      state.selectedCategory = catId;
+      state.selectedProviderFilter = 'Semua';
+      state.selectedProduct = null;
+      state.detectedProvider = null;
+      updateOrderSummary();
+
+      const input = document.getElementById('input-target');
+      const title = document.getElementById('step1-title');
+      const hint = document.getElementById('step1-hint');
+      const badge = document.getElementById('detected-provider-badge');
+      badge.classList.add('hidden');
+
+      if (catId === 'Token PLN') {
+        title.innerText = 'Masukkan ID Pelanggan / No. Meter PLN';
+        input.placeholder = 'Contoh: 53000123456';
+        hint.innerText = 'Pastikan 11-12 digit nomor meter atau ID pelanggan PLN sudah benar.';
+      } else if (catId === 'E-Wallet') {
+        title.innerText = 'Masukkan Nomor HP Akun E-Wallet';
+        input.placeholder = 'Contoh: 081234567890';
+        hint.innerText = 'Pilih jenis E-Wallet (DANA, GoPay, ShopeePay, OVO) di bawah.';
+      } else {
+        title.innerText = 'Masukkan Nomor HP Tujuan';
+        input.placeholder = 'Contoh: 081234567890';
+        hint.innerText = 'Operator seluler akan terdeteksi otomatis saat Anda mengetik 4 digit awal nomor HP.';
+        handleTargetInput(input.value);
+      }
+
+      renderCategoryTabs();
+      renderProviderFilters();
+      renderProductsGrid();
+    };
+
+    window.handleTargetInput = function(val) {
+      const clean = val.replace(/\D/g, '');
+      const badge = document.getElementById('detected-provider-badge');
+      if (state.selectedCategory === 'Pulsa' || state.selectedCategory === 'Paket Data') {
+        const prefix = clean.slice(0, 4);
+        const match = PREFIX_MAP.find(m => m.prefixes.includes(prefix));
+        if (match) {
+          state.detectedProvider = match.provider;
+          state.selectedProviderFilter = match.provider;
+          badge.classList.remove('hidden');
+          badge.querySelector('span').innerText = match.provider;
+          renderProviderFilters();
+          renderProductsGrid();
+        } else if (clean.length < 4) {
+          state.detectedProvider = null;
+          badge.classList.add('hidden');
+        }
+      } else {
+        badge.classList.add('hidden');
+      }
+    };
+
+    function renderProviderFilters() {
+      const container = document.getElementById('provider-filter-pills');
+      const catProducts = state.products.filter(p => p.category === state.selectedCategory);
+      const providers = ['Semua', ...new Set(catProducts.map(p => p.provider))];
+
+      if (providers.length <= 2) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = providers.map(prov => {
+        const active = state.selectedProviderFilter === prov;
+        return `
+          <button onclick="selectProviderFilter('${prov}')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+            active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+          }">${prov}</button>
+        `;
+      }).join('');
+    }
+
+    window.selectProviderFilter = function(prov) {
+      state.selectedProviderFilter = prov;
+      renderProviderFilters();
+      renderProductsGrid();
+    };
+
+    function renderProductsGrid() {
+      const container = document.getElementById('products-grid');
+      let list = state.products.filter(p => p.category === state.selectedCategory);
+      if (state.selectedProviderFilter !== 'Semua') {
+        list = list.filter(p => p.provider === state.selectedProviderFilter);
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">Produk belum tersedia untuk kategori/provider ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(prod => {
+        const isGangguan = prod.status === 'gangguan';
+        const isSelected = state.selectedProduct && state.selectedProduct.id === prod.id;
+        return `
+          <button
+            type="button"
+            ${isGangguan ? 'disabled' : `onclick="selectProduct('${prod.id}')"`}
+            class="relative text-left p-3.5 rounded-xl border-2 transition ${
+              isGangguan
+                ? 'bg-slate-50 border-slate-200 opacity-60 cursor-not-allowed'
+                : isSelected
+                ? 'bg-indigo-50 border-indigo-600 shadow-sm'
+                : 'bg-white border-slate-200 hover:border-indigo-300'
+            }"
+          >
+            ${isGangguan ? `<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[9px] font-bold">Gangguan</span>` : ''}
+            <p class="text-[10px] font-semibold uppercase tracking-wide ${isSelected ? 'text-indigo-600' : 'text-slate-400'}">${prod.provider}</p>
+            <p class="font-bold text-xs sm:text-sm text-slate-900 mt-0.5 leading-snug">${prod.name}</p>
+            <p class="font-extrabold text-sm ${isSelected ? 'text-indigo-700' : 'text-emerald-600'} mt-2">${formatRupiah(prod.sellPrice)}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.selectProduct = function(prodId) {
+      state.selectedProduct = state.products.find(p => p.id === prodId) || null;
+      renderProductsGrid();
+      updateOrderSummary();
+    };
+
+    function renderPaymentMethods() {
+      const container = document.getElementById('payment-methods-grid');
+      const methods = state.settings.paymentMethods || [];
+      container.innerHTML = methods.map(m => {
+        const active = state.selectedPaymentId === m.id;
+        return `
+          <button type="button" onclick="selectPayment('${m.id}')" class="flex items-center justify-between p-3 rounded-xl border-2 transition text-left ${
+            active ? 'bg-indigo-50 border-indigo-600' : 'bg-white border-slate-200 hover:border-slate-300'
+          }">
+            <div>
+              <p class="font-bold text-xs sm:text-sm text-slate-900">${m.name}</p>
+              <p class="text-[11px] text-slate-500">${m.number}</p>
+            </div>
+            <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${active ? 'border-indigo-600 bg-indigo-600' : 'border-slate-300'}">
+              ${active ? `<i data-lucide="check" class="w-3 h-3 text-white"></i>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    window.selectPayment = function(id) {
+      state.selectedPaymentId = id;
+      renderPaymentMethods();
+    };
+
+    function updateOrderSummary() {
+      const nameEl = document.getElementById('summary-product-name');
+      const priceEl = document.getElementById('summary-price');
+      if (state.selectedProduct) {
+        nameEl.innerText = state.selectedProduct.name;
+        priceEl.innerText = formatRupiah(state.selectedProduct.sellPrice);
+      } else {
+        nameEl.innerText = 'Belum memilih';
+        priceEl.innerText = 'Rp0';
+      }
+    }
+
+    window.submitOrder = async function() {
+      const target = document.getElementById('input-target').value.trim();
+      const buyerName = document.getElementById('input-buyer-name').value.trim() || 'Pelanggan';
+
+      if (!target || target.length < 5) {
+        showToast('Masukkan Nomor HP / ID Pelanggan yang valid.', 'error');
+        document.getElementById('input-target').focus();
+        return;
+      }
+      if (!state.selectedProduct) {
+        showToast('Silakan pilih nominal/produk terlebih dahulu.', 'error');
+        return;
+      }
+      const payMethod = state.settings.paymentMethods.find(m => m.id === state.selectedPaymentId) || state.settings.paymentMethods[0];
+
+      const trxCode = 'BJL-' + Math.floor(1000 + Math.random() * 9000);
+      const newTrx = {
+        code: trxCode,
+        createdAt: Date.now(),
+        category: state.selectedProduct.category,
+        provider: state.selectedProduct.provider,
+        productName: state.selectedProduct.name,
+        targetNumber: target,
+        buyerName: buyerName,
+        paymentMethod: payMethod.name,
+        costPrice: Number(state.selectedProduct.costPrice),
+        sellPrice: Number(state.selectedProduct.sellPrice),
+        status: 'Pending',
+        snNote: ''
+      };
+
+      const btn = document.getElementById('btn-submit-order');
+      btn.disabled = true;
+
+      try {
+        if (isFirebaseReady && currentUser) {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'transactions'), newTrx);
+        } else {
+          state.transactions.unshift({ id: 'local-' + Date.now(), ...newTrx });
+          renderAdminDashboard();
+          renderAdminTransactions();
+        }
+
+        // Populate Success Modal
+        document.getElementById('modal-trx-code').innerText = trxCode;
+        document.getElementById('modal-trx-product').innerText = newTrx.productName;
+        document.getElementById('modal-trx-target').innerText = newTrx.targetNumber;
+        document.getElementById('modal-trx-price').innerText = formatRupiah(newTrx.sellPrice);
+        document.getElementById('modal-pay-name').innerText = payMethod.name;
+        document.getElementById('modal-pay-number').innerText = payMethod.number;
+        document.getElementById('modal-pay-holder').innerText = payMethod.holder || '';
+
+        const waMsg = encodeURIComponent(
+          `Halo Admin ${state.settings.storeName}, saya ingin konfirmasi pesanan:\n\n` +
+          `Kode: *${trxCode}*\n` +
+          `Produk: *${newTrx.productName}*\n` +
+          `Nomor Tujuan: *${newTrx.targetNumber}*\n` +
+          `Pembayaran: *${payMethod.name}*\n` +
+          `Total Bayar: *${formatRupiah(newTrx.sellPrice)}*\n` +
+          `Nama: ${buyerName}\n\nMohon segera diproses, terima kasih!`
+        );
+        document.getElementById('modal-wa-link').href = `https://wa.me/${state.settings.waNumber}?text=${waMsg}`;
+
+        document.getElementById('modal-order-success').classList.remove('hidden');
+        showToast(`Pesanan ${trxCode} berhasil dibuat!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal membuat pesanan. Coba lagi.', 'error');
+      } finally {
+        btn.disabled = false;
+        lucide.createIcons();
+      }
+    };
+
+    // =========================================================================
+    // 5. CEK TRANSAKSI (PEMBELI)
+    // =========================================================================
+    window.openCheckTransactionModal = function() {
+      document.getElementById('modal-check-trx').classList.remove('hidden');
+      document.getElementById('check-trx-input').focus();
+    };
+
+    window.searchBuyerTransaction = function() {
+      const q = document.getElementById('check-trx-input').value.trim().toLowerCase();
+      const resContainer = document.getElementById('check-trx-results');
+      if (!q) {
+        resContainer.innerHTML = `<p class="text-xs text-center text-rose-500 py-3">Ketik Kode Transaksi atau Nomor Tujuan.</p>`;
+        return;
+      }
+
+      const found = state.transactions.filter(t =>
+        (t.code && t.code.toLowerCase().includes(q)) ||
+        (t.targetNumber && t.targetNumber.toLowerCase().includes(q))
+      );
+
+      if (found.length === 0) {
+        resContainer.innerHTML = `<p class="text-xs text-center text-slate-500 py-4">Transaksi dengan kata kunci <strong>${q}</strong> tidak ditemukan.</p>`;
+        return;
+      }
+
+      resContainer.innerHTML = found.map(t => `
+        <div class="rounded-xl border border-slate-200 p-3.5 bg-slate-50 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-900 text-sm">${t.code}</span>
+            ${getStatusBadge(t.status)}
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>${t.productName}</span>
+            <span class="font-bold text-slate-800">${formatRupiah(t.sellPrice)}</span>
+          </div>
+          <div class="flex justify-between text-slate-500">
+            <span>Tujuan: <strong class="text-slate-700">${t.targetNumber}</strong></span>
+            <span>${formatDate(t.createdAt)}</span>
+          </div>
+          ${t.snNote ? `
+            <div class="mt-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900">
+              <p class="text-[10px] font-bold uppercase text-emerald-700">SN / Token PLN / Catatan:</p>
+              <p class="font-mono font-bold text-xs break-all mt-0.5">${t.snNote}</p>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    };
+
+    // =========================================================================
+    // 6. ADMIN DASHBOARD LOGIC
+    // =========================================================================
+    function renderAdminDashboard() {
+      const total = state.transactions.length;
+      const pending = state.transactions.filter(t => t.status === 'Pending').length;
+      const suksesTrx = state.transactions.filter(t => t.status === 'Sukses');
+      const omzet = suksesTrx.reduce((sum, t) => sum + Number(t.sellPrice || 0), 0);
+      const profit = suksesTrx.reduce((sum, t) => sum + (Number(t.sellPrice || 0) - Number(t.costPrice || 0)), 0);
+
+      document.getElementById('stat-total-trx').innerText = total;
+      document.getElementById('stat-pending-trx').innerText = pending;
+      document.getElementById('stat-total-omzet').innerText = formatRupiah(omzet);
+      document.getElementById('stat-total-profit').innerText = formatRupiah(profit);
+
+      // Badges
+      const sb = document.getElementById('sidebar-pending-badge');
+      const mb = document.getElementById('mobile-pending-badge');
+      [sb, mb].forEach(el => {
+        if (pending > 0) {
+          el.innerText = pending;
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      const recentBody = document.getElementById('admin-recent-trx-body');
+      const recent = state.transactions.slice(0, 5);
+      if (recent.length === 0) {
+        recentBody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-400">Belum ada transaksi masuk.</td></tr>`;
+        return;
+      }
+      recentBody.innerHTML = recent.map(t => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3 font-bold text-slate-900">${t.code}</td>
+          <td class="px-4 py-3">${t.productName}</td>
+          <td class="px-4 py-3 font-mono">${t.targetNumber}</td>
+          <td class="px-4 py-3 font-semibold text-emerald-700">${formatRupiah(t.sellPrice)}</td>
+          <td class="px-4 py-3">${getStatusBadge(t.status)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderTrxStatusFilters() {
+      const statuses = ['Semua', 'Pending', 'Diproses', 'Sukses', 'Gagal'];
+      document.getElementById('trx-status-filters').innerHTML = statuses.map(s => {
+        const active = state.adminTrxStatusFilter === s;
+        return `<button onclick="setAdminTrxFilter('${s}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+          active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+        }">${s}</button>`;
+      }).join('');
+    }
+
+    window.setAdminTrxFilter = function(s) {
+      state.adminTrxStatusFilter = s;
+      renderTrxStatusFilters();
+      renderAdminTransactions();
+    };
+
+    window.renderAdminTransactions = function() {
+      renderTrxStatusFilters();
+      const body = document.getElementById('admin-trx-body');
+      const search = (document.getElementById('admin-trx-search')?.value || '').trim().toLowerCase();
+
+      let list = state.transactions;
+      if (state.adminTrxStatusFilter !== 'Semua') {
+        list = list.filter(t => t.status === state.adminTrxStatusFilter);
+      }
+      if (search) {
+        list = list.filter(t =>
+          (t.code || '').toLowerCase().includes(search) ||
+          (t.targetNumber || '').toLowerCase().includes(search) ||
+          (t.buyerName || '').toLowerCase().includes(search)
+        );
+      }
+
+      if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Tidak ada transaksi ditemukan.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = list.map(t => {
+        const profit = Number(t.sellPrice || 0) - Number(t.costPrice || 0);
+        return `
+          <tr class="hover:bg-slate-50 align-top">
+            <td class="px-4 py-3">
+              <p class="font-bold text-slate-900">${t.code}</p>
+              <p class="text-[10px] text-slate-400">${formatDate(t.createdAt)}</p>
+            </td>
+            <td class="px-4 py-3">
+              <p class="font-semibold text-slate-800">${t.productName}</p>
+              <p class="text-[11px] text-slate-500">${t.buyerName || 'Pelanggan'} &bull; ${t.paymentMethod}</p>
+            </td>
+            <td class="px-4 py-3 font-mono font-semibold text-slate-800">${t.targetNumber}</td>
+            <td class="px-4 py-3">
+              <p class="font-bold text-slate-900">${formatRupiah(t.sellPrice)}</p>
+              <p class="text-[10px] text-emerald-600 font-semibold">Laba: ${formatRupiah(profit)}</p>
+            </td>
+            <td class="px-4 py-3">
+              ${getStatusBadge(t.status)}
+              ${t.snNote ? `<p class="text-[10px] font-mono text-slate-600 mt-1 max-w-[160px] truncate" title="${t.snNote}">SN: ${t.snNote}</p>` : ''}
+            </td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <button onclick="openEditTrxModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold mr-1">
+                Proses
+              </button>
+              <button onclick="deleteAdminTransaction('${t.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      lucide.createIcons();
+    };
+
+    window.openEditTrxModal = function(id) {
+      const trx = state.transactions.find(t => t.id === id);
+      if (!trx) return;
+      document.getElementById('edit-trx-id').value = id;
+      document.getElementById('edit-trx-info-code').innerText = `${trx.code} • ${trx.productName}`;
+      document.getElementById('edit-trx-info-detail').innerText = `Tujuan: ${trx.targetNumber} • Bayar: ${formatRupiah(trx.sellPrice)} (${trx.paymentMethod})`;
+      document.getElementById('edit-trx-status').value = trx.status;
+      document.getElementById('edit-trx-sn').value = trx.snNote || '';
+      document.getElementById('modal-admin-trx').classList.remove('hidden');
+    };
+
+    window.saveAdminTrxUpdate = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-trx-id').value;
+      const status = document.getElementById('edit-trx-status').value;
+      const snNote = document.getElementById('edit-trx-sn').value.trim();
+
+      try {
+        if (isFirebaseReady && currentUser) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'transactions', id), { status, snNote });
+        } else {
+          const idx = state.transactions.findIndex(t => t.id === id);
+          if (idx > -1) { state.transactions[idx].status = status; state.transactions[idx].snNote = snNote; }
+          renderAdminDashboard(); renderAdminTransactions();
+        }
+        closeModal('modal-admin-trx');
+        showToast('Status transaksi berhasil diperbarui!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal memperbarui transaksi.', 'error');
+      }
+    };
+
+    window.deleteAdminTransaction = async function(id) {
+      try {
+        if (isFirebaseReady && currentUser) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'transactions', id));
+        } else {
+          state.transactions = state.transactions.filter(t => t.id !== id);
+          renderAdminDashboard(); renderAdminTransactions();
+        }
+        showToast('Transaksi dihapus.');
+      } catch (err) {
+        showToast('Gagal menghapus transaksi.', 'error');
+      }
+    };
+
+    // PRODUCTS ADMIN
+    window.renderAdminProducts = function() {
+      const body = document.getElementById('admin-products-body');
+      const cat = document.getElementById('admin-prod-cat-filter')?.value || 'Semua';
+      const search = (document.getElementById('admin-prod-search')?.value || '').trim().toLowerCase();
+
+      let list = state.products;
+      if (cat !== 'Semua') list = list.filter(p => p.category === cat);
+      if (search) list = list.filter(p => p.name.toLowerCase().includes(search) || p.provider.toLowerCase().includes(search));
+
+      if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Produk tidak ditemukan.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = list.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3">
+            <span class="font-semibold text-slate-800">${p.provider}</span>
+            <p class="text-[10px] text-slate-400">${p.category}</p>
+          </td>
+          <td class="px-4 py-3 font-medium text-slate-900">${p.name}</td>
+          <td class="px-4 py-3 text-slate-500">${formatRupiah(p.costPrice)}</td>
+          <td class="px-4 py-3 font-bold text-emerald-700">${formatRupiah(p.sellPrice)}</td>
+          <td class="px-4 py-3">
+            <button onclick="toggleProductStatus('${p.id}', '${p.status}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
+              p.status === 'tersedia'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+            }">
+              ${p.status === 'tersedia' ? 'Tersedia' : 'Gangguan'}
+            </button>
+          </td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">
+            <button onclick="openProductModal('${p.id}')" class="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 mr-1">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="deleteAdminProduct('${p.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+      lucide.createIcons();
+    };
+
+    window.openProductModal = function(prodId = '') {
+      document.getElementById('edit-prod-id').value = prodId;
+      if (prodId) {
+        const p = state.products.find(x => x.id === prodId);
+        if (!p) return;
+        document.getElementById('modal-prod-title').innerText = 'Edit Produk';
+        document.getElementById('edit-prod-category').value = p.category;
+        document.getElementById('edit-prod-provider').value = p.provider;
+        document.getElementById('edit-prod-name').value = p.name;
+        document.getElementById('edit-prod-cost').value = p.costPrice;
+        document.getElementById('edit-prod-price').value = p.sellPrice;
+        document.getElementById('edit-prod-status').value = p.status;
+      } else {
+        document.getElementById('modal-prod-title').innerText = 'Tambah Produk Baru';
+        document.getElementById('edit-prod-provider').value = '';
+        document.getElementById('edit-prod-name').value = '';
+        document.getElementById('edit-prod-cost').value = '';
+        document.getElementById('edit-prod-price').value = '';
+        document.getElementById('edit-prod-status').value = 'tersedia';
+      }
+      document.getElementById('modal-admin-product').classList.remove('hidden');
+    };
+
+    window.saveAdminProduct = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-prod-id').value;
+      const data = {
+        category: document.getElementById('edit-prod-category').value,
+        provider: document.getElementById('edit-prod-provider').value.trim(),
+        name: document.getElementById('edit-prod-name').value.trim(),
+        costPrice: Number(document.getElementById('edit-prod-cost').value),
+        sellPrice: Number(document.getElementById('edit-prod-price').value),
+        status: document.getElementById('edit-prod-status').value,
+      };
+
+      try {
+        if (isFirebaseReady && currentUser) {
+          if (id) {
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), data);
+          } else {
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'products'), data);
+          }
+        } else {
+          if (id) {
+            const idx = state.products.findIndex(p => p.id === id);
+            if (idx > -1) state.products[idx] = { id, ...data };
+          } else {
+            state.products.push({ id: 'local-' + Date.now(), ...data });
+          }
+          renderProductsGrid(); renderAdminProducts();
+        }
+        closeModal('modal-admin-product');
+        showToast(id ? 'Produk berhasil diperbarui!' : 'Produk baru ditambahkan!', 'success');
+      } catch (err) {
+        showToast('Gagal menyimpan produk.', 'error');
+      }
+    };
+
+    window.toggleProductStatus = async function(id, currentStatus) {
+      const next = currentStatus === 'tersedia' ? 'gangguan' : 'tersedia';
+      try {
+        if (isFirebaseReady && currentUser) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), { status: next });
+        } else {
+          const p = state.products.find(x => x.id === id);
+          if (p) p.status = next;
+          renderProductsGrid(); renderAdminProducts();
+        }
+        showToast(`Status diubah ke ${next}.`);
+      } catch (err) {
+        showToast('Gagal mengubah status.', 'error');
+      }
+    };
+
+    window.deleteAdminProduct = async function(id) {
+      try {
+        if (isFirebaseReady && currentUser) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
+        } else {
+          state.products = state.products.filter(p => p.id !== id);
+          renderProductsGrid(); renderAdminProducts();
+        }
+        showToast('Produk dihapus.');
+      } catch (err) {
+        showToast('Gagal menghapus produk.', 'error');
+      }
+    };
+
+    // SETTINGS ADMIN
+    function populateSettingsForm() {
+      document.getElementById('set-store-name').value = state.settings.storeName;
+      document.getElementById('set-wa-number').value = state.settings.waNumber;
+      document.getElementById('set-admin-user').value = state.settings.adminUsername;
+      document.getElementById('set-admin-pass').value = state.settings.adminPassword;
+
+      const listEl = document.getElementById('settings-payments-list');
+      listEl.innerHTML = state.settings.paymentMethods.map((m, idx) => `
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <input type="text" data-pay-idx="${idx}" data-pay-field="name" value="${m.name}" class="col-span-4 px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold" />
+          <input type="text" data-pay-idx="${idx}" data-pay-field="number" value="${m.number}" class="col-span-4 px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+          <input type="text" data-pay-idx="${idx}" data-pay-field="holder" value="${m.holder || ''}" placeholder="a.n." class="col-span-4 px-2.5 py-2 rounded-lg border border-slate-300 text-xs" />
+        </div>
+      `).join('');
+    }
+
+    window.saveStoreSettings = async function(e) {
+      e.preventDefault();
+      const updatedPayments = state.settings.paymentMethods.map((m, idx) => ({
+        id: m.id,
+        name: document.querySelector(`[data-pay-idx="${idx}"][data-pay-field="name"]`).value.trim(),
+        number: document.querySelector(`[data-pay-idx="${idx}"][data-pay-field="number"]`).value.trim(),
+        holder: document.querySelector(`[data-pay-idx="${idx}"][data-pay-field="holder"]`).value.trim(),
+      }));
+
+      const newSettings = {
+        ...state.settings,
+        storeName: document.getElementById('set-store-name').value.trim(),
+        waNumber: document.getElementById('set-wa-number').value.trim(),
+        paymentMethods: updatedPayments
+      };
+
+      try {
+        if (isFirebaseReady && currentUser) {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store_config'), newSettings);
+        }
+        state.settings = newSettings;
+        applySettingsToUI();
+        renderPaymentMethods();
+        showToast('Pengaturan toko berhasil disimpan!', 'success');
+      } catch (err) {
+        showToast('Gagal menyimpan pengaturan.', 'error');
+      }
+    };
+
+    window.saveAdminCredentials = async function(e) {
+      e.preventDefault();
+      const newUser = document.getElementById('set-admin-user').value.trim();
+      const newPass = document.getElementById('set-admin-pass').value;
+      if (!newUser || newPass.length < 4) {
+        showToast('Username wajib diisi dan password minimal 4 karakter.', 'error');
+        return;
+      }
+
+      const newSettings = {
+        ...state.settings,
+        adminUsername: newUser,
+        adminPassword: newPass
+      };
+
+      try {
+        if (isFirebaseReady && currentUser) {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store_config'), newSettings);
+        }
+        state.settings = newSettings;
+        document.getElementById('admin-logged-user').innerText = newUser;
+        showToast('Username & Password Admin berhasil diperbarui!', 'success');
+      } catch (err) {
+        showToast('Gagal memperbarui akun admin.', 'error');
+      }
+    };
+
+    function renderAll() {
+      applySettingsToUI();
+      renderCategoryTabs();
+      renderProviderFilters();
+      renderProductsGrid();
+      renderPaymentMethods();
+      renderAdminDashboard();
+      renderAdminTransactions();
+      renderAdminProducts();
+      lucide.createIcons();
+    }
+
+    // Initialize
+    window.addEventListener('hashchange', applyHashRoute);
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      updatePortalLinksDisplay();
+      applyHashRoute();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
